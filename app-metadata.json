@@ -1,0 +1,13 @@
+{
+  "name": "Pretix",
+  "source": "https://pretix.eu/",
+  "docker_image": "highcanfly/pretix:hcf-oci-test",
+  "version": "hcf-oci-test",
+  "repository": "https://github.com/waskevin/tnas-app-pretix",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "description": "Pretix container application prepared for TerraMaster TOS",
+  "submission_status": "not_submitted"
+}
