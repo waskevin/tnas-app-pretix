@@ -1,9 +1,6 @@
 services:
   pretix:
-    image: 
-highcanfly/pretix
-:
-hcf-oci-test
+    image: highcanfly/pretix:hcf-oci-test
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
