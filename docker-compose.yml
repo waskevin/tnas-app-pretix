@@ -1,6 +1,48 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pretix
+      POSTGRES_USER: pretix
+      POSTGRES_PASSWORD: TM_Pretix_DB_2026_ChangeMe_8f3c7d1a
+    volumes:
+      - pretix-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pretix -d pretix"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - pretix-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
   pretix:
     image: highcanfly/pretix:hcf-oci-test
     restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "10103:80"
+    volumes:
+      - pretix-data:/data
+      - pretix-config:/etc/pretix
+      - ./pretix.cfg:/etc/pretix/pretix.cfg:ro
     environment:
       TZ: Asia/Shanghai
+
+volumes:
+  pretix-data:
+  pretix-config:
+  pretix-postgres:
+  pretix-redis:
