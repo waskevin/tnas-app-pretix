@@ -2,7 +2,7 @@
   "name": "Pretix",
   "source": "https://pretix.eu/",
   "docker_image": "highcanfly/pretix:hcf-oci-test",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "repository": "https://github.com/waskevin/tnas-app-pretix",
   "architectures": [
     "linux/amd64",
